@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Labububoxd</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:Inter;
+  background: radial-gradient(circle at top, #1a1f26, #0d1117);
+  color:white;
+  overflow-x:hidden;
+}
+
+.backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  opacity:0;
+  pointer-events:none;
+  transition:0.3s;
+  z-index:50;
+}
+.backdrop.active{opacity:1;}
+
+#main{transition:0.3s;}
+.blurred{filter:blur(6px) brightness(0.6);}
+
+.header{
+  background:#0b0f14;
+  padding:14px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:800;
+  font-size:18px;
+  border-bottom:1px solid #1f2a33;
+}
+
+.logo{display:flex;gap:5px;}
+.dot{width:11px;height:11px;border-radius:50%;}
+.green{background:#00e054;}
+.orange{background:#ff8000;}
+.blue{background:#40bcf4;}
+
+.profile{text-align:center;padding:25px 15px;}
+.profile img{width:95px;height:95px;border-radius:50%;border:3px solid #2c3440;object-fit:cover;}
+.username{font-size:26px;font-weight:800;margin-top:10px;}
+.bio{color:#9ab;font-size:13px;}
+
+.section{padding:12px 15px;}
+.section h2{font-size:11px;letter-spacing:2px;color:#7f8ea3;}
+
+.movies{
+  display:flex;
+  gap:12px;
+  overflow-x:auto;
+  padding-top:12px;
+}
+
+.movie{
+  min-width:120px;
+  height:180px;
+  border-radius:10px;
+  position:relative;
+  cursor:pointer;
+  transition:0.3s;
+  background-size:cover;
+  background-position:center;
+  box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+
+.movie:hover{transform:scale(1.06);}
+
+.movie::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+  border-radius:10px;
+}
+
+.movie span{
+  position:absolute;
+  bottom:8px;
+  left:8px;
+  right:8px;
+  font-size:11px;
+  font-weight:600;
+  z-index:2;
+}
+
+.popup{
+  position:fixed;
+  inset:0;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  padding:18px;
+  z-index:9999;
+}
+
+.popup-content{
+  background:#151b22;
+  padding:20px;
+  border-radius:14px;
+  width:100%;
+  max-width:360px;
+  max-height:80vh;
+  overflow-y:auto;
+}
+
+.close{
+  float:right;
+  cursor:pointer;
+  color:#aaa;
+  font-size:18px;
+}
+
+.movie-title{
+  font-size:18px;
+  font-weight:800;
+  margin-bottom:10px;
+}
+
+.review{
+  color:#9ab;
+  font-size:13px;
+  margin-top:10px;
+  white-space:pre-line;
+}
+
+.reviewed{
+  margin-top:15px;
+  font-size:11px;
+  color:#9ab;
+}
+
+audio{display:none;}
+</style>
+</head>
+
+<body>
+
+<div class="backdrop" id="backdrop"></div>
+
+<div id="main">
+
+<div class="header">
+  <div class="logo">
+    <div class="dot green"></div>
+    <div class="dot orange"></div>
+    <div class="dot blue"></div>
+  </div>
+  Labububoxd
+</div>
+
+<div class="profile">
+  <img src="pfp1.jpg">
+  <div class="username">awesomera2408</div>
+  <div class="bio">what the clark</div>
+</div>
+
+<!-- MOVIES -->
+<div class="section">
+<h2>FAVOURITES</h2>
+<div class="movies">
+
+  <div class="movie" data-title="27 Dresses" data-song="song1" style="background-image:url('movie1.jpg')">
+    <span>27 Dresses</span>
+  </div>
+
+  <div class="movie" data-title="50 First Dates" data-song="song2" style="background-image:url('movie2.jpg')">
+    <span>50 First Dates</span>
+  </div>
+
+  <div class="movie" data-title="How I Met Your Mother" data-song="song3" style="background-image:url('movie3.jpg')">
+    <span>How I Met Your Mother</span>
+  </div>
+
+  <div class="movie" data-title="10 Things I Hate About You" data-song="song4" style="background-image:url('movie4.jpg')">
+    <span>10 Things I Hate About You</span>
+  </div>
+
+</div>
+</div>
+
+<div class="section">
+<h2>RECENT ACTIVITY</h2>
+<div class="movies">
+
+  <div class="movie" data-title="Pitch Perfect" data-song="song5" style="background-image:url('movie5.jpg')">
+    <span>Pitch Perfect</span>
+  </div>
+
+  <div class="movie" data-title="D.E.B.S" data-song="song6" style="background-image:url('movie6.jpg')">
+    <span>D.E.B.S</span>
+  </div>
+
+  <div class="movie" data-title="Scott Pilgrim vs. the World" data-song="song7" style="background-image:url('movie7.jpg')">
+    <span>Scott Pilgrim vs. the World</span>
+  </div>
+
+  <div class="movie" data-title="How To Lose A Guy In 10 Days" data-song="song8" style="background-image:url('movie8.jpg')">
+    <span>How To Lose A Guy In 10 Days</span>
+  </div>
+
+</div>
+</div>
+
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <span class="close" onclick="closePopup()">✕</span>
+    <div class="movie-title" id="title"></div>
+    <div class="review" id="review"></div>
+    <div class="reviewed">reviewed by awesomera2408</div>
+  </div>
+</div>
+
+<audio id="audio"></audio>
+
+<script>
+const audio = document.getElementById("audio");
+const main = document.getElementById("main");
+const backdrop = document.getElementById("backdrop");
+
+const songs = {
+  song1:"song1.mp3",
+  song2:"song2.mp3",
+  song3:"song3.mp3",
+  song4:"song4.mp3",
+  song5:"song5.mp3",
+  song6:"song6.mp3",
+  song7:"song7.mp3",
+  song8:"song8.mp3"
+};
+
+const reviews = {
+  "27 Dresses":
+`T: Sorry, lyric police. What are the words?
+E: You’re gonna hear a handsome music, so the walrus sounds…
+T: “Walrus sounds?”
+E: Say Penny’s no longer in a cement jet!
+T: You’re scaring me…
+E: Oh, but you’re so laced down..
+T: B-b-b-bennie and the jets!
+T: Oh, in the wind and the waterfall. Oh Baby she’s really keen!
+E: She’s got electric boobs!
+T: “Boobs”?
+E: And mohair shoes
+T: You know I read it in a magazine!
+E: B-b-b-bennie and the jets`,
+
+  "50 First Dates":
+`You erased me from your memories because you thought you were holding me back from having a full and happy life. But you made a mistake. Being with you is the only way I could have a full and amazeballs life. You're the stormtrooper of my dreams... and apparently, I'm the dino of yours.`,
+
+  "How I Met Your Mother":
+`You know what? I'm done being bad at fortnite. I'm not good at it. Look, obviously, you can't tell a woman you just met that you’re better than her at speaking bisaya. But... it sucks that you can't. I'll tell you something, though. If a woman - not you, just some hypothetical woman - were to bear with me through all this, I think I'd make a damn good dino. Because that's the stuff I'd be good at. Stuff like making her laugh, and being a good fur father. And walking her five hypothetical dogs. Being a good father to supiderman..`,
+
+  "10 Things I Hate About You":
+`I hate the way you talk to me, and how much I like your hair. I hate the way you laugh with me. I hate it when you say you care. I hate your big dumb Star Wars obsession, and the way you read my mind. I hate you so much it makes me sick; it even makes me rhyme! I hate it, I hate the way you’re always right. I hate it when you lie. I hate it when you make me laugh, even worse when you become gentle when I cry. I hate it when you’re not around, and the fact that you never call. But mostly I hate the way I don’t hate you. Not even close, not even a little bit, not even at all.`,
+
+  "Pitch Perfect":
+`T: Hey Stormtrooper from StarWars 
+E: Hey, you could just say 'Hey Stormtrooper, ' you don't have to reference the specific movie.
+T: Damn. Fame changed you.`,
+
+  "D.E.B.S":
+`T: If there is nicheness to be found, she is the root. If there is coolness in this world, its name is Eunice Santiago. It's not until moments like this when you are forced to take stock of yourself that you see what you are made of. It's not until moments like this when you have to remember what's right and true. Because it's moments like this when you discover what it truly means to be a soccer hater. Which is why I must accept this award from you tonight. Because, the truth is, the times I spent with Eunice Santiago were the happiest days of my 67 life. And the only brave thing I've done this whole time is what I'm doing now. So if you'll excuse me, I have a date with tyrant maloi.`,
+
+  "Scott Pilgrim vs. the World":
+`T: What kind of tea do you want?
+E: There's more than one kind?
+T: We have blueberry, raspberry, ginseng, sleepy time, green tea, green tea with lemon, green tea with lemon and honey, liver disaster, ginger with honey, ginger without honey, vanilla almond, white truffel, blueberry chamomile, vanilla walnut, constant comment and... earl grey.
+E: Did you make some of those up?`,
+
+  "How To Lose A Guy In 10 Days":
+`T: Our streak pet! You let it die.
+E: No, dino, it's just sleeping.`
+};
+
+document.querySelectorAll(".movie").forEach(movie=>{
+  movie.addEventListener("click",()=>{
+    openPopup(movie.dataset.title, movie.dataset.song);
+  });
+});
+
+function openPopup(title, song){
+  document.getElementById("title").innerText = title;
+  document.getElementById("review").innerText =
+    reviews[title] || "No review yet.";
+
+  document.getElementById("popup").style.display="flex";
+  main.classList.add("blurred");
+  backdrop.classList.add("active");
+
+  audio.pause();
+  audio.src = songs[song];
+  audio.play();
+}
+
+function closePopup(){
+  document.getElementById("popup").style.display="none";
+  main.classList.remove("blurred");
+  backdrop.classList.remove("active");
+  audio.pause();
+}
+</script>
+
+</body>
+</html>
